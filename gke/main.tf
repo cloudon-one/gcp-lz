@@ -66,7 +66,7 @@ locals {
 # Implements defense-in-depth with multiple security layers
 module "fintech_gke_cluster" {
   count  = var.gke_config.enabled ? 1 : 0
-  source = "git::https://github.com/cloudon-one/terraform-google-modules.git//terraform-google-gke?ref=main"
+  source = "git::https://github.com/cloudon-one/terraform-google-modules.git//terraform-google-gke?ref=d698ca7f90b589f25f481f61f3cadcff4dc4350a"
 
   project_id   = local.gke_project_id
   cluster_name = local.gke_cluster_name
@@ -281,7 +281,7 @@ module "fintech_gke_cluster" {
       machine_type      = config.machine_type
       disk_size_gb      = config.disk_size_gb
       disk_type         = config.disk_type
-      version           = "1.32.2-gke.1297002"
+      version           = var.cluster_version
       node_locations    = config.zones
       max_pods_per_node = 110
       service_account   = "gke-service-account@${local.gke_project_id}.iam.gserviceaccount.com"

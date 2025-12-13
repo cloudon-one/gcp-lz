@@ -8,6 +8,13 @@ variable "region" {
     error_message = "Region must be a valid GCP region name."
   }
 }
+
+variable "cluster_version" {
+  description = "The GKE cluster version"
+  type        = string
+  default     = "1.32.2-gke.1297002"
+}
+
 variable "net_svpc_backend_bucket" {
   description = "The GCS bucket for the network service state"
   type        = string
